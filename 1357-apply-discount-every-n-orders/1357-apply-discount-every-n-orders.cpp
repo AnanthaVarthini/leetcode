@@ -1,30 +1,30 @@
 class Cashier {
 public:
     int n,discount;
-    int count = 0;
-    vector<int> products, prices;
+    int count=0;
+    vector<int> products,prices;
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
-        this->n = n;
-        this->discount = discount;
-        this->products = products;
-        this->prices = prices;
+        this->n=n;
+        this->discount=discount;
+        this->products=products;
+        this->prices=prices;
     }
     
     double getBill(vector<int> product, vector<int> amount) {
-         count++;
+        count++;
 
-        double total = 0;
-        for(int i = 0; i < product.size(); i++) {
-            for(int j = 0; j < products.size(); j++) {
-                if(product[i] == products[j]) {
-                    total += prices[j] * amount[i];
+        double total=0;
+        for(int i=0;i<product.size();i++) {
+            for(int j=0;j<products.size();j++) {
+                if(product[i]==products[j]) {
+                    total+=prices[j]*amount[i];
                     break;
                 }
             }
         }
 
-        if(count % n == 0) {
-            total = total * (100 - discount) / 100.0;
+        if(count%n==0) {
+            total = total*(100-discount)/100;
         }
 
         return total;
